@@ -11,7 +11,6 @@ technologies:
   - "Clerk"
   - "fastest-levenshtein"
 github: "https://github.com/popidge/smashaday"
-demo: "https://smashaday.app"
 featured: false
 accentColor: "#059669"
 order: 3
