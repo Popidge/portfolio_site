@@ -56,7 +56,7 @@ const tiers = [
   title="Fund Me — Jamie Taylor"
   description="Digital begging for the sheer cheek of it. Support my crippling AI coding addiction."
 >
-  <div class="h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] relative overflow-hidden flex flex-col">
+  <div class="fund-page min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] relative flex flex-col">
     <!-- Analog noise overlay -->
     <div class="fixed inset-0 pointer-events-none z-50 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E');"></div>
 
@@ -66,14 +66,14 @@ const tiers = [
     <Navigation currentPath="/fund-me" />
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 pt-16 px-4 md:px-8 relative z-10 flex flex-col min-h-0">
-      <div class="max-w-7xl mx-auto w-full flex flex-col gap-3 flex-1 min-h-0">
+    <main class="flex-1 pt-16 px-4 md:px-8 relative z-10 flex flex-col">
+      <div class="max-w-7xl mx-auto w-full flex flex-col gap-3 flex-1">
 
         <!-- HEADER -->
-        <div class="flex items-center justify-between border-b-2 border-[var(--text-muted)]/30 pb-2 shrink-0">
-          <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b-2 border-[var(--text-muted)]/30 pb-2 shrink-0">
+          <div class="flex flex-wrap items-center gap-x-2 md:gap-x-4 gap-y-1">
             <span class="font-['JetBrains_Mono'] text-xs text-[var(--text-muted)]">FUNDING:</span>
-            <span class="font-['Inter'] font-black text-xl text-[var(--text-primary)] tracking-wider">AI-FUND-001</span>
+            <span class="font-['Inter'] font-black text-lg sm:text-xl text-[var(--text-primary)] tracking-wider">AI-FUND-001</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="font-['Noto_Sans_JP'] text-xs text-[var(--text-muted)]">寄付</span>
@@ -83,7 +83,7 @@ const tiers = [
 
         <!-- TITLE + PITCH -->
         <div class="shrink-0 flex items-start gap-6">
-          <div class="flex-1">
+          <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 mb-1">
               <div class="flex gap-0.5">
                 {[...Array(5)].map((_, i) => (
@@ -92,7 +92,7 @@ const tiers = [
               </div>
               <span class="font-['Noto_Sans_JP'] text-xs text-[var(--color-vhs-cinnabar)]">プロフェッショナル</span>
             </div>
-            <h1 class="font-['Inter'] font-black text-3xl text-[var(--text-primary)] uppercase leading-none tracking-tight">
+            <h1 class="font-['Inter'] font-black text-2xl sm:text-3xl text-[var(--text-primary)] uppercase leading-none tracking-tight">
               DIGITAL BEGGING FOR THE CHEEK
             </h1>
             <p class="font-['Inter'] text-sm text-[var(--text-secondary)] mt-1 max-w-2xl">
@@ -106,17 +106,17 @@ const tiers = [
         </div>
 
         <!-- MAIN BODY: TIERS + PAYMENT -->
-        <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-5 gap-3">
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-5 gap-3">
 
           <!-- TIERS (3 cols) -->
-          <div class="lg:col-span-3 flex flex-col min-h-0">
-            <div class="flex items-center justify-between mb-2 border-b border-[var(--text-muted)]/30 pb-1 shrink-0">
+          <div class="lg:col-span-3 flex flex-col min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-2 border-b border-[var(--text-muted)]/30 pb-1 shrink-0">
               <span class="font-['JetBrains_Mono'] text-xs text-[var(--text-muted)]">THINGS I'LL SPEND THE MONEY ON</span>
               <span class="font-['JetBrains_Mono'] text-xs text-[var(--text-muted)]">DEFINITELY NOT BEER</span>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 flex-1 min-h-0">
+            <div class="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 gap-2 flex-1">
               {tiers.map((tier, index) => (
-                <div class="bg-[var(--bg-card)] border border-[var(--text-muted)]/30 hover:border-[var(--color-vhs-gold)] transition-colors flex flex-col">
+                <div class="bg-[var(--bg-card)] border border-[var(--text-muted)]/30 hover:border-[var(--color-vhs-gold)] transition-colors flex flex-col min-w-0">
                   <div class="border-b border-[var(--text-muted)]/30 p-2 flex justify-between items-center bg-[var(--bg-secondary)]">
                     <span class="font-['JetBrains_Mono'] text-[10px] text-[var(--color-vhs-ocean)]">{tier.code}</span>
                     <span class="font-['Inter'] font-black text-base text-[var(--text-primary)]">{tier.price}</span>
@@ -139,15 +139,15 @@ const tiers = [
           </div>
 
           <!-- PAYMENT + CONTACT (2 cols) -->
-          <div class="lg:col-span-2 flex flex-col gap-3 min-h-0">
+          <div class="lg:col-span-2 flex flex-col gap-3 min-w-0">
 
             <!-- PAYMENT TERMINAL -->
-            <div class="bg-[var(--bg-card)] border border-[var(--text-muted)]/30 p-3 flex flex-col min-h-0 flex-1">
+            <div class="bg-[var(--bg-card)] border border-[var(--text-muted)]/30 p-3 flex flex-col flex-1">
               <div class="flex items-center gap-2 mb-2 border-b border-[var(--text-muted)]/20 pb-1 shrink-0">
                 <span class="font-['JetBrains_Mono'] text-xs text-[var(--text-muted)]">PAYMENT TERMINAL</span>
               </div>
 
-              <div class="flex flex-col gap-3 flex-1 min-h-0">
+              <div class="flex flex-col gap-3 flex-1">
                 <!-- BTC -->
                 <div class="flex flex-col items-center gap-2">
                   <div class="bg-white p-2 rounded">
@@ -157,7 +157,7 @@ const tiers = [
                       class="w-28 h-28"
                     />
                   </div>
-                  <div class="w-full">
+                  <div class="w-full min-w-0">
                     <div class="flex items-center justify-between mb-1">
                       <span class="font-['JetBrains_Mono'] text-[12px] text-[var(--text-muted)]">BTC</span>
                       <button
@@ -168,8 +168,8 @@ const tiers = [
                         [COPY]
                       </button>
                     </div>
-                    <div class="bg-[var(--bg-primary)] border border-[var(--text-muted)]/30 p-1.5 overflow-x-auto">
-                      <code class="font-['JetBrains_Mono'] text-[10px] text-[var(--color-vhs-gold)] whitespace-nowrap">
+                    <div class="bg-[var(--bg-primary)] border border-[var(--text-muted)]/30 p-1.5 break-all">
+                      <code class="font-['JetBrains_Mono'] text-[10px] text-[var(--color-vhs-gold)] break-all">
                         {BTC_ADDRESS}
                       </code>
                     </div>
@@ -181,7 +181,7 @@ const tiers = [
 
                 <!-- PayPal -->
                 <div class="border-t border-[var(--text-muted)]/20 pt-2">
-                  <div class="flex items-center justify-between">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <span class="font-['JetBrains_Mono'] text-[10px] text-[var(--text-muted)] block">FIAT</span>
                       <span class="font-['Inter'] font-bold text-sm text-[var(--text-primary)]">PayPal</span>
@@ -190,7 +190,7 @@ const tiers = [
                       href="https://paypal.me/popidge"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-2 bg-[var(--color-vhs-ocean)] text-white px-4 py-2 font-['Inter'] font-bold text-sm uppercase tracking-wider hover:bg-[var(--color-vhs-gold)] transition-colors"
+                      class="inline-flex flex-wrap items-center gap-2 max-w-full bg-[var(--color-vhs-ocean)] text-white px-4 py-2 font-['Inter'] font-bold text-sm uppercase tracking-wider hover:bg-[var(--color-vhs-gold)] transition-colors"
                     >
                       <span>PayPal.me/popidge</span>
                       <span class="font-['JetBrains_Mono'] text-xs">→</span>
@@ -246,7 +246,7 @@ const tiers = [
 
     <!-- COMPACT FOOTER -->
     <footer class="bg-[var(--bg-primary)] text-[var(--text-primary)] py-2 px-4 md:px-8 relative z-10 border-t border-[var(--text-muted)]/10 shrink-0">
-      <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="max-w-7xl mx-auto flex flex-wrap gap-x-3 gap-y-1 items-center justify-between">
         <p class="font-['JetBrains_Mono'] text-[10px] text-[var(--text-muted)]">
           © 2026 // JT-DEV-001 // LOUGHBOROUGH, UK
         </p>
@@ -288,3 +288,15 @@ const tiers = [
     }
   </script>
 </BaseLayout>
+
+<style>
+  @media (max-width: 639px) {
+    .fund-page :global(nav) { padding: 0.75rem 1rem; }
+    .fund-page :global(nav > div) { gap: 0.5rem; }
+    .fund-page :global(nav > div > a) { font-size: 0.95rem; line-height: 1.25; letter-spacing: 0.015em; gap: 0.375rem; }
+    .fund-page :global(nav > div > a > span:first-child) { gap: 0.1875rem; flex-shrink: 0; }
+    .fund-page :global(nav > div > a > span:first-child > span) { width: 0.375rem; height: 0.375rem; }
+    .fund-page :global(nav > div > div > a) { padding-inline: 0.25rem; }
+  }
+</style>
+
