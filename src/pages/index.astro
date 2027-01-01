@@ -5,10 +5,13 @@ import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = allProjects.filter((project) => project.data.shelf === 'archive');
+const researchProjects = allProjects.filter((project) => project.data.shelf === 'research');
 
-const experiences = [
+const experiences: { year: string; code: string; title: string; mode: string; detail?: string }[] = [
   { year: '2023-NOW', code: 'DEV-001', title: 'Freelance AI & Web Developer', mode: 'Hi-Fi' },
+  { year: '2026', code: 'DATA-007', title: 'Master Data Assistant — Arriva', mode: 'Hi-Fi', detail: 'Supported Oracle EBS → Fusion AP/AR master-data migration and cleanup. Replaced AutoHotkey with faster, more reliable in-browser JavaScript automation and auditable logs.' },
   { year: '2024-26', code: 'VR-002', title: 'Lead VR Operative — RoamDome Ltd', mode: 'Hi-Fi' },
   { year: '2022', code: 'JSW-003', title: 'Service Desk Engineer — Jigsaw24', mode: 'B-II' },
   { year: '2015-21', code: 'HML-004', title: 'Higher Registration Exec — HM Land Registry', mode: 'B-III' },
@@ -203,6 +206,32 @@ const skills = [
       </div>
     </section>
     
+    <!-- EXPERIMENTAL / RESEARCH SHELF -->
+    <section id="research" class="py-20 px-4 md:px-8 bg-[var(--bg-secondary)]">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8 border-b-2 border-[var(--text-muted)]/30 pb-4">
+          <div class="min-w-0">
+            <span class="font-['JetBrains_Mono'] text-xs text-[var(--text-muted)] block mb-2">LAB COLLECTION</span>
+            <h2 class="font-['Inter'] font-black text-3xl sm:text-4xl md:text-6xl text-[var(--text-primary)] uppercase tracking-tight">
+              EXPERIMENTAL /<br/>RESEARCH
+            </h2>
+          </div>
+          <div class="text-right">
+            <span class="font-['JetBrains_Mono'] text-xs text-[var(--text-muted)]">FORMAT:</span>
+            <span class="font-['Inter'] text-[var(--text-primary)] block">LAB TAPES</span>
+          </div>
+        </div>
+        <p class="font-['Inter'] text-sm md:text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl mb-8">
+          Prototypes, learning projects and research experiments. Unfinished by design: a place to test ideas, document methods and share what I learn.
+        </p>
+        <div class="grid md:grid-cols-2 gap-8">
+          {researchProjects.map((project, index) => (
+            <ProjectCard project={project} index={index} />
+          ))}
+        </div>
+      </div>
+    </section>
+
     <!-- ABOUT SECTION — Technical Specs -->
     <section id="about" class="py-20 px-4 md:px-8 relative">
       <!-- Accent gradient stripe -->
@@ -246,12 +275,13 @@ const skills = [
                 <div class="flex items-center gap-4 group">
                   <span class="font-['JetBrains_Mono'] text-xs text-[var(--color-vhs-cinnabar)] w-12">{exp.code}</span>
                   <div class="flex-1">
-                    <div class="flex justify-between items-baseline">
+                    <div class="flex flex-wrap justify-between items-baseline gap-x-2">
                       <span class="font-['Inter'] text-[var(--text-primary)] group-hover:text-[var(--color-vhs-gold)] transition-colors">{exp.title}</span>
                       <span class="font-['JetBrains_Mono'] text-xs text-[var(--text-muted)]">{exp.year}</span>
                     </div>
+                    {exp.detail && <p class="font-['Inter'] text-xs text-[var(--text-secondary)] leading-relaxed mt-2">{exp.detail}</p>}
                     <div class="h-px bg-[var(--text-muted)]/20 mt-2 relative overflow-hidden">
-                      <div class="absolute inset-y-0 left-0 bg-[var(--color-vhs-ocean)]" style={`width: ${(6-i) * 16.66}%`}></div>
+                      <div class="absolute inset-y-0 left-0 bg-[var(--color-vhs-ocean)]" style={`width: ${((experiences.length - i) / experiences.length) * 100}%`}></div>
                     </div>
                   </div>
                   <span class="font-['JetBrains_Mono'] text-xs text-[var(--text-muted)] w-12 text-right">{exp.mode}</span>

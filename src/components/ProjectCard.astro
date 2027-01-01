@@ -17,7 +17,7 @@ const { data, slug } = project;
   {/* VHS Header */}
   <div class="border-b-2 border-[var(--text-muted)]/30 p-4 flex justify-between items-center bg-[var(--bg-secondary)]">
     <div class="flex items-center gap-3">
-      <span class="font-['JetBrains_Mono'] text-xs text-[var(--color-vhs-cinnabar)]">VHS</span>
+      <span class="font-['JetBrains_Mono'] text-xs text-[var(--color-vhs-cinnabar)]">{data.shelf === 'research' ? 'LAB' : 'VHS'}</span>
       <span class="font-['Inter'] font-bold text-sm text-[var(--text-primary)]">{String(index + 1).padStart(2, '0')}</span>
     </div>
     <span class="font-['JetBrains_Mono'] text-xs text-[var(--text-muted)]">E-120</span>
@@ -60,7 +60,7 @@ const { data, slug } = project;
     </div>
     
     {/* Links */}
-    <div class="flex gap-3 pt-3 border-t border-[var(--text-muted)]/20">
+    <div class="flex flex-wrap gap-3 pt-3 border-t border-[var(--text-muted)]/20">
       {data.github && (
         <a
           href={data.github}
@@ -71,6 +71,16 @@ const { data, slug } = project;
           [SOURCE]
         </a>
       )}
+      {data.sources.map((source) => (
+        <a
+          href={source.url}
+          class="font-['JetBrains_Mono'] text-xs text-[var(--text-muted)] hover:text-[var(--color-vhs-gold)] transition-colors"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          [{source.label}]
+        </a>
+      ))}
       {data.demo && (
         <a
           href={data.demo}
@@ -78,7 +88,7 @@ const { data, slug } = project;
           target="_blank"
           rel="noopener noreferrer"
         >
-          [PLAY]
+          [{data.demoLabel}]
         </a>
       )}
     </div>
